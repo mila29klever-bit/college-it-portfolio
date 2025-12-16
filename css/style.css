@@ -1,0 +1,166 @@
+/* Общие стили и сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Шапка */
+.header {
+    background-color: #0f1a24;
+    padding: 1.2rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #f5c518;
+    /* Золотистый акцент */
+}
+
+.nav a {
+    color: #bbbbbb;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.nav a:hover {
+    color: #f5c518;
+    background-color: rgba(245, 197, 24, 0.1);
+}
+
+/* Основной контент */
+.main {
+    padding: 2.5rem 0;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2.2rem;
+    font-size: 2.2rem;
+    color: #ffffff;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #f5c518;
+    margin: 0.8rem auto;
+    border-radius: 2px;
+}
+
+/* Проекты */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: #1e293b;
+    padding: 1.8rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.project-card h3 {
+    color: #f5c518;
+    margin-bottom: 0.8rem;
+    font-size: 1.4rem;
+}
+
+.project-card p {
+    color: #cbd5e1;
+}
+
+/* Команда */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2.5rem;
+    justify-items: center;
+}
+
+.team-member img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #f5c518;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.team-member p {
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+/* Футер */
+.footer {
+    background-color: #0b1018;
+    padding: 1.5rem 0;
+    text-align: center;
+    border-top: 1px solid #2d3748;
+}
+
+.footer p {
+    color: #a0aec0;
+    font-size: 0.95rem;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav {
+        display: flex;
+        gap: 1rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .project-card {
+        padding: 1.4rem;
+    }
+}
