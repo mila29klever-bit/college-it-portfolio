@@ -1,166 +1,199 @@
-/* Общие стили и сброс */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #121212;
-    color: #e0e0e0;
-    line-height: 1.6;
-}
-
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-/* Шапка */
-.header {
-    background-color: #0f1a24;
-    padding: 1.2rem 0;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-
-.header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.header h1 {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: #f5c518;
-    /* Золотистый акцент */
-}
-
-.nav a {
-    color: #bbbbbb;
-    text-decoration: none;
-    font-weight: 500;
-    padding: 0.4rem 0.8rem;
-    border-radius: 4px;
-    transition: all 0.3s ease;
-}
-
-.nav a:hover {
-    color: #f5c518;
-    background-color: rgba(245, 197, 24, 0.1);
-}
-
-/* Основной контент */
-.main {
-    padding: 2.5rem 0;
-}
-
-h2 {
+/* Hero */
+.hero {
+    padding: 5rem 0 4rem;
     text-align: center;
-    margin-bottom: 2.2rem;
-    font-size: 2.2rem;
-    color: #ffffff;
+    background: linear-gradient(135deg, #0d151c 0%, #1a232f 100%);
     position: relative;
+    overflow: hidden;
 }
 
-h2::after {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 4px;
-    background: #f5c518;
-    margin: 0.8rem auto;
-    border-radius: 2px;
+.hero::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(245, 197, 24, 0.05) 0%, transparent 70%);
+    z-index: 0;
 }
 
-/* Проекты */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
+.hero>.container {
+    position: relative;
+    z-index: 1;
 }
 
-.project-card {
-    background: #1e293b;
-    padding: 1.8rem;
-    border-radius: 12px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1.2rem;
+    background: linear-gradient(90deg, var(--gold), #ffffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-.project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
-}
-
-.project-card h3 {
-    color: #f5c518;
-    margin-bottom: 0.8rem;
-    font-size: 1.4rem;
-}
-
-.project-card p {
+.hero-subtitle {
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
     color: #cbd5e1;
 }
 
-/* Команда */
-.team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 2.5rem;
-    justify-items: center;
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
-.team-member img {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #f5c518;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+.btn-primary {
+    background: var(--gold);
+    color: #0f1a24;
 }
 
-.team-member p {
+.btn-primary:hover {
+    background: #ffd740;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(245, 197, 24, 0.4);
+}
+
+/* О нас */
+.about {
+    padding: 3rem 0;
+    background: #0f1a24;
+}
+
+.about h2 {
+    margin-bottom: 1.8rem;
+}
+
+.about-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    color: #cbd5e1;
+}
+
+/* Технологии */
+.tech-stack {
+    padding: 4rem 0;
+    background: #121212;
+}
+
+.tech-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+.tech-item {
+    background: #1e293b;
+    padding: 0.8rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #f5c518;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.tech-item:hover {
+    transform: scale(1.05);
+}
+
+/* Статистика */
+.stats {
+    padding: 3.5rem 0;
+    background: #0f1a24;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
     text-align: center;
-    margin-top: 1rem;
-    font-weight: 500;
-    color: #ffffff;
 }
 
-/* Футер */
-.footer {
-    background-color: #0b1018;
-    padding: 1.5rem 0;
-    text-align: center;
-    border-top: 1px solid #2d3748;
+.stat-number {
+    display: block;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--gold);
 }
 
-.footer p {
-    color: #a0aec0;
+.stat-label {
+    display: block;
+    font-size: 1.1rem;
+    color: #cbd5e1;
+    margin-top: 0.4rem;
+}
+
+/* Команда — роль */
+.role {
+    display: block;
     font-size: 0.95rem;
+    color: #a0aec0;
+    margin-top: 0.3rem;
 }
 
-/* Адаптивность */
-@media (max-width: 600px) {
-    .header .container {
-        flex-direction: column;
-        text-align: center;
+/* Проект — ссылка */
+.project-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #f5c518;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+/* Контакты */
+.contact {
+    padding: 4rem 0;
+    text-align: center;
+    background: #121212;
+}
+
+.email-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.email-link:hover {
+    text-decoration: underline;
+}
+
+/* Адаптивность — дополняем */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
     }
 
-    .nav {
-        display: flex;
-        gap: 1rem;
+    .hero-subtitle {
+        font-size: 1.1rem;
     }
 
-    h2 {
-        font-size: 1.8rem;
+    .stat-number {
+        font-size: 2.2rem;
     }
 
-    .project-card {
-        padding: 1.4rem;
+    .tech-item {
+        padding: 0.6rem 1rem;
+        font-size: 0.95rem;
     }
 }
